@@ -1,0 +1,179 @@
+/*
+ * DaCapo PWA stylesheet
+ *
+ * This file defines a clean and neutral look suitable for an iOS‑style interface.
+ * The application uses a tab bar at the bottom and reserves space for device
+ * safe‑area insets. Colours are kept simple: black text on a white background
+ * with light grey separators. Forms, lists and buttons all share the same
+ * minimal aesthetic.
+ */
+
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --border-color: #e0e0e0;
+  --nav-height: 60px;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  padding: 16px;
+  padding-top: calc(env(safe-area-inset-top) + 16px);
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+#app {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom));
+  background-color: var(--bg-color);
+}
+
+nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--nav-height);
+  display: flex;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--bg-color);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+nav button {
+  flex: 1;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: var(--text-color);
+  padding: 4px 0;
+}
+
+nav button.active span {
+  font-weight: 600;
+}
+
+nav button svg {
+  width: 24px;
+  height: 24px;
+  stroke: var(--text-color);
+  fill: none;
+  margin-bottom: 2px;
+}
+
+section {
+  padding: 16px;
+}
+
+.list-item {
+  border-bottom: 1px solid var(--border-color);
+  padding: 12px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+.button-primary {
+  display: inline-block;
+  padding: 8px 12px;
+  border: 1px solid var(--text-color);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.button-group {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+form {
+  margin-top: 16px;
+}
+
+.form-group {
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.metronome-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.metronome-controls input[type='number'] {
+  width: 80px;
+}
+
+.tuner-display {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.tuner-display .note {
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.tuner-display .frequency {
+  font-size: 18px;
+  margin-top: 8px;
+}
+
+.tuner-display .detune {
+  font-size: 14px;
+  margin-top: 4px;
+}
